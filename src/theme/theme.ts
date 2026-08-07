@@ -27,8 +27,8 @@ export const smartShopTheme = createTheme({
       dark: '#BA4D4D',
     },
     background: {
-      default: '#0E1113',
-      paper: '#171B1E',
+      default: '#12161A',
+      paper: '#181D21',
     },
     text: {
       primary: '#F5F7F7',
@@ -41,17 +41,17 @@ export const smartShopTheme = createTheme({
   },
   typography: {
     fontFamily: ['Inter', 'Roboto', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'].join(','),
-    h1: { fontSize: '1.75rem', lineHeight: 1.18, fontWeight: 650, letterSpacing: '-0.03em' },
-    h2: { fontSize: '1.5rem', lineHeight: 1.22, fontWeight: 650, letterSpacing: '-0.02em' },
-    h3: { fontSize: '1.35rem', lineHeight: 1.25, fontWeight: 650, letterSpacing: '-0.018em' },
-    h4: { fontSize: '1.25rem', lineHeight: 1.25, fontWeight: 620, letterSpacing: '-0.015em' },
-    h5: { fontSize: '1.08rem', lineHeight: 1.3, fontWeight: 620 },
+    h1: { fontSize: '1.62rem', lineHeight: 1.16, fontWeight: 700, letterSpacing: '-0.035em' },
+    h2: { fontSize: '1.42rem', lineHeight: 1.18, fontWeight: 700, letterSpacing: '-0.025em' },
+    h3: { fontSize: '1.28rem', lineHeight: 1.22, fontWeight: 680, letterSpacing: '-0.02em' },
+    h4: { fontSize: '1.16rem', lineHeight: 1.25, fontWeight: 680, letterSpacing: '-0.018em' },
+    h5: { fontSize: '1rem', lineHeight: 1.28, fontWeight: 660 },
     h6: { fontSize: '1rem', lineHeight: 1.35, fontWeight: 600 },
     subtitle1: { fontSize: '0.98rem', lineHeight: 1.45, fontWeight: 500 },
     subtitle2: { fontSize: '0.88rem', lineHeight: 1.45, fontWeight: 500 },
-    body1: { fontSize: '0.95rem', lineHeight: 1.55, fontWeight: 400 },
-    body2: { fontSize: '0.84rem', lineHeight: 1.45, fontWeight: 400 },
-    caption: { fontSize: '0.76rem', lineHeight: 1.35, fontWeight: 450 },
+    body1: { fontSize: '0.9rem', lineHeight: 1.52, fontWeight: 400 },
+    body2: { fontSize: '0.82rem', lineHeight: 1.42, fontWeight: 400 },
+    caption: { fontSize: '0.72rem', lineHeight: 1.32, fontWeight: 480 },
     button: { fontSize: '0.88rem', fontWeight: 620, textTransform: 'none' },
   },
   components: {
@@ -59,17 +59,17 @@ export const smartShopTheme = createTheme({
       styleOverrides: {
         body: {
           background:
-            'radial-gradient(circle at 50% -10%, rgba(116,184,62,0.16), rgba(116,184,62,0) 34%), linear-gradient(180deg, #111416 0%, #0E1113 100%)',
+            'radial-gradient(circle at 50% -8%, rgba(116,184,62,0.14), rgba(116,184,62,0) 32%), linear-gradient(180deg, #151A1E 0%, #12161A 58%, #0F1316 100%)',
         },
       },
     },
     MuiCard: {
       styleOverrides: {
         root: ({ theme }) => ({
-          backgroundColor: '#171B1E',
-          backgroundImage: 'linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0))',
+          backgroundColor: '#181D21',
+          backgroundImage: 'linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0))',
           border: `1px solid ${theme.palette.divider}`,
-          boxShadow: '0 14px 30px rgba(0,0,0,0.22)',
+          boxShadow: '0 16px 34px rgba(0,0,0,0.26)',
         }),
       },
     },

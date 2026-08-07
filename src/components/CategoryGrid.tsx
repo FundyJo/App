@@ -8,19 +8,20 @@ interface CategoryGridProps {
 
 export function CategoryGrid({ categories }: CategoryGridProps) {
   return (
-    <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 1.5 }}>
+    <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', columnGap: 1.25, rowGap: 1.5 }}>
       {categories.map((category) => (
         <Stack key={category.id} component={RouterLink} to="/search" spacing={0.75} sx={{ alignItems: 'center', minWidth: 0 }}>
           <Box
             sx={{
-              width: 54,
-              height: 54,
+              width: 52,
+              height: 52,
               display: 'grid',
               placeItems: 'center',
-              borderRadius: '50%',
-              bgcolor: '#1D2225',
+              borderRadius: '18px',
+              bgcolor: '#1C2226',
               border: '1px solid rgba(255,255,255,0.07)',
-              fontSize: '1.45rem',
+              fontSize: '1.4rem',
+              boxShadow: '0 10px 22px rgba(0,0,0,0.18)',
               transition: 'transform 180ms ease, border-color 180ms ease',
               '&:active': { transform: 'scale(0.96)', borderColor: 'rgba(116,184,62,0.36)' },
             }}

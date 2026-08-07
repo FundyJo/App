@@ -9,12 +9,12 @@ interface SectionHeaderProps {
 
 export function SectionHeader({ title, actionLabel, actionPath }: SectionHeaderProps) {
   return (
-    <Stack direction="row" spacing={2} sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
+    <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
       <Typography variant="h5" sx={{ color: 'text.primary' }}>
         {title}
       </Typography>
       {actionLabel && actionPath ? (
-        <Button component={RouterLink} to={actionPath} size="small" sx={{ minHeight: 36, px: 1.25, color: 'primary.main' }}>
+        <Button component={RouterLink} to={actionPath} size="small" sx={{ minHeight: 32, px: 1, color: 'primary.main' }}>
           {actionLabel}
         </Button>
       ) : null}
