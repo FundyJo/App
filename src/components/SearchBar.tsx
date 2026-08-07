@@ -1,7 +1,7 @@
 import MicRoundedIcon from '@mui/icons-material/MicRounded'
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded'
 import { Box, IconButton, InputBase } from '@mui/material'
-import { Link as RouterLink } from 'react-router-dom'
+import { Link as RouterLink } from 'react-router'
 
 interface SearchBarProps {
   value?: string

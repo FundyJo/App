@@ -1,6 +1,6 @@
 import { Box } from '@mui/material'
 import { useEffect, useRef } from 'react'
-import { Outlet, useLocation, useNavigationType } from 'react-router-dom'
+import { Outlet, useLocation, useNavigationType } from 'react-router'
 import { AppBottomNavigation } from './BottomNavigation.tsx'
 
 export function AppScaffold() {

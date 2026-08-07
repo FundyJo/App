@@ -1,6 +1,6 @@
 import AddRoundedIcon from '@mui/icons-material/AddRounded'
 import { Box, Button, Chip, Divider, Stack, Typography } from '@mui/material'
-import { useParams } from 'react-router-dom'
+import { useParams } from 'react-router'
 import { ScreenHeader } from '../../components/ScreenHeader.tsx'
 import { ShoppingListItem } from '../../components/ShoppingListItem.tsx'
 import { SmartCard } from '../../components/SmartCard.tsx'

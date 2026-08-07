@@ -6,7 +6,7 @@ import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined'
 import NotificationsNoneRoundedIcon from '@mui/icons-material/NotificationsNoneRounded'
 import SettingsRoundedIcon from '@mui/icons-material/SettingsRounded'
 import { Avatar, Divider, Stack, Typography } from '@mui/material'
-import { Link as RouterLink } from 'react-router-dom'
+import { Link as RouterLink } from 'react-router'
 import { ScreenHeader } from '../../components/ScreenHeader.tsx'
 import { SmartCard } from '../../components/SmartCard.tsx'
 

@@ -1,6 +1,6 @@
 import NotificationsNoneRoundedIcon from '@mui/icons-material/NotificationsNoneRounded'
 import { Box, Button, IconButton, Stack, Typography } from '@mui/material'
-import { Link as RouterLink } from 'react-router-dom'
+import { Link as RouterLink } from 'react-router'
 import { CategoryGrid } from '../../components/CategoryGrid.tsx'
 import { LoadingSkeleton } from '../../components/LoadingSkeleton.tsx'
 import { OfferCard } from '../../components/OfferCard.tsx'

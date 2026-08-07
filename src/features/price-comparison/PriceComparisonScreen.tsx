@@ -1,7 +1,7 @@
 import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded'
 import BarChartRoundedIcon from '@mui/icons-material/BarChartRounded'
 import { Box, Button, IconButton, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material'
-import { Link as RouterLink, useParams } from 'react-router-dom'
+import { Link as RouterLink, useParams } from 'react-router'
 import { ProductImage } from '../../components/ProductImage.tsx'
 import { ScreenHeader } from '../../components/ScreenHeader.tsx'
 import { SmartCard } from '../../components/SmartCard.tsx'

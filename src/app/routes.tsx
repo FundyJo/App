@@ -1,4 +1,4 @@
-import { Navigate, createHashRouter } from 'react-router-dom'
+import { Navigate, createHashRouter } from 'react-router'
 import { AppScaffold } from '../components/AppScaffold.tsx'
 import { PlaceholderScreen } from '../components/PlaceholderScreen.tsx'
 import { OffersScreen } from '../features/offers/OffersScreen.tsx'

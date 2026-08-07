@@ -1,6 +1,6 @@
 import NavigationRoundedIcon from '@mui/icons-material/NavigationRounded'
 import { Box, Button, Stack, Typography } from '@mui/material'
-import { Link as RouterLink, useLocation } from 'react-router-dom'
+import { Link as RouterLink, useLocation } from 'react-router'
 import { BrandLogo } from '../../components/BrandLogo.tsx'
 import { ScreenHeader } from '../../components/ScreenHeader.tsx'
 import { SmartCard } from '../../components/SmartCard.tsx'

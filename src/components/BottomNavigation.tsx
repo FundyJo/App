@@ -4,7 +4,7 @@ import PersonRoundedIcon from '@mui/icons-material/PersonRounded'
 import PlaylistAddCheckRoundedIcon from '@mui/icons-material/PlaylistAddCheckRounded'
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded'
 import { Box, BottomNavigation as MuiBottomNavigation, BottomNavigationAction, Paper } from '@mui/material'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router'
 import { isNavigationPath } from '../app/routes.tsx'
 
 const bottomItems = [

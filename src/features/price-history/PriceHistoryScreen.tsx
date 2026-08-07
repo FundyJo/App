@@ -1,5 +1,5 @@
 import { Chip, Stack, Typography } from '@mui/material'
-import { useParams } from 'react-router-dom'
+import { useParams } from 'react-router'
 import { PriceChartCard } from '../../components/PriceChartCard.tsx'
 import { ProductImage } from '../../components/ProductImage.tsx'
 import { ScreenHeader } from '../../components/ScreenHeader.tsx'
