@@ -1,0 +1,38 @@
+import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded'
+import NotificationsNoneRoundedIcon from '@mui/icons-material/NotificationsNoneRounded'
+import { IconButton, Stack, Typography } from '@mui/material'
+import { useNavigate } from 'react-router-dom'
+
+interface ScreenHeaderProps {
+  title: string
+  subtitle?: string
+  back?: boolean
+  notification?: boolean
+}
+
+export function ScreenHeader({ title, subtitle, back = false, notification = false }: ScreenHeaderProps) {
+  const navigate = useNavigate()
+
+  return (
+    <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', minHeight: 52 }}>
+      {back ? (
+        <IconButton aria-label="Zurück" onClick={() => navigate(-1)}>
+          <ArrowBackRoundedIcon />
+        </IconButton>
+      ) : null}
+      <Stack sx={{ flex: 1, minWidth: 0 }}>
+        <Typography variant="h4">{title}</Typography>
+        {subtitle ? (
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            {subtitle}
+          </Typography>
+        ) : null}
+      </Stack>
+      {notification ? (
+        <IconButton aria-label="Benachrichtigungen">
+          <NotificationsNoneRoundedIcon />
+        </IconButton>
+      ) : null}
+    </Stack>
+  )
+}
