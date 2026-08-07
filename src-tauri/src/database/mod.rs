@@ -150,3 +150,76 @@ CREATE TABLE IF NOT EXISTS offline_cache (
   updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 ";
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rusqlite::params;
+    use std::time::{SystemTime, UNIX_EPOCH};
+
+    fn test_database_path() -> std::path::PathBuf {
+        let suffix = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map(|duration| duration.as_nanos())
+            .unwrap_or_default();
+        std::env::temp_dir().join(format!("smartshop-test-{suffix}.sqlite3"))
+    }
+
+    #[test]
+    fn shopping_list_items_persist_across_reopen() -> rusqlite::Result<()> {
+        let database_path = test_database_path();
+
+        {
+            let connection = Connection::open(&database_path)?;
+            run_migrations(&connection)?;
+            connection.execute(
+                "INSERT INTO shopping_lists (id, name) VALUES (?1, ?2)",
+                params!["test-list", "Testliste"],
+            )?;
+            connection.execute(
+                "INSERT INTO shopping_list_items (id, list_id, label, quantity_label, checked, sort_order)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+                params!["test-item", "test-list", "Milch", "1 L", 0, 0],
+            )?;
+            connection.execute(
+                "UPDATE shopping_list_items SET checked = ?2 WHERE id = ?1",
+                params!["test-item", 1],
+            )?;
+        }
+
+        {
+            let connection = Connection::open(&database_path)?;
+            run_migrations(&connection)?;
+            let checked: i64 = connection.query_row(
+                "SELECT checked FROM shopping_list_items WHERE id = ?1",
+                ["test-item"],
+                |row| row.get(0),
+            )?;
+            assert_eq!(checked, 1);
+            connection.execute(
+                "DELETE FROM shopping_list_items WHERE id = ?1",
+                ["test-item"],
+            )?;
+        }
+
+        {
+            let connection = Connection::open(&database_path)?;
+            run_migrations(&connection)?;
+            let item_count: i64 = connection.query_row(
+                "SELECT COUNT(*) FROM shopping_list_items WHERE list_id = ?1",
+                ["test-list"],
+                |row| row.get(0),
+            )?;
+            let list_count: i64 = connection.query_row(
+                "SELECT COUNT(*) FROM shopping_lists WHERE id = ?1",
+                ["test-list"],
+                |row| row.get(0),
+            )?;
+            assert_eq!(item_count, 0);
+            assert_eq!(list_count, 1);
+        }
+
+        let _ = std::fs::remove_file(database_path);
+        Ok(())
+    }
+}
