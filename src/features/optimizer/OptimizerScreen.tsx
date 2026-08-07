@@ -30,13 +30,13 @@ export function OptimizerScreen() {
   }, [initialize, items.length, loading])
 
   return (
-    <Stack spacing={2.5}>
+    <Stack spacing={2.25}>
       <ScreenHeader title="Wo sollte ich einkaufen?" back />
       {error ? <Alert severity="warning">Lokale Liste nicht geladen. Es werden Beispieldaten optimiert.</Alert> : null}
       <SmartCard elevated>
-        <Stack spacing={2} sx={{ p: 2 }}>
-          <Stack direction="row" sx={{ alignItems: 'flex-start', justifyContent: 'space-between', gap: 2 }}>
-            <Stack spacing={0.5}>
+        <Stack spacing={1.6} sx={{ p: 1.75 }}>
+          <Stack direction="row" sx={{ alignItems: 'flex-start', justifyContent: 'space-between', gap: 1.5 }}>
+            <Stack spacing={0.4}>
               <Typography variant="h5">{practical.title}</Typography>
               <Typography variant="body2" sx={{ color: 'primary.main' }}>
                 Du sparst {formatEuro(practical.savings)} gegenüber dem besten Ein-Händler-Einkauf
@@ -44,18 +44,18 @@ export function OptimizerScreen() {
             </Stack>
             <Typography variant="h2">{formatEuro(practical.totalCost)}</Typography>
           </Stack>
-          <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', rowGap: 1 }}>
+          <Stack direction="row" spacing={0.75} sx={{ flexWrap: 'wrap', rowGap: 0.75 }}>
             <Chip label={`${practical.storeCount} Geschäfte`} color="primary" />
             <Chip label={`Waren ${formatEuro(practical.productCost)}`} />
             <Chip label={`Fahrten ${formatEuro(practical.travelCost)}`} />
             <Chip label={`${practical.missingProducts.length} fehlend`} color={practical.missingProducts.length > 0 ? 'warning' : 'success'} />
           </Stack>
-          <Stack spacing={1.25}>
+          <Stack spacing={1.1}>
             {optimization.results.map((result) => {
               const coverage = optimization.analyzedProducts > 0 ? result.assignments.length / optimization.analyzedProducts : 0
 
               return (
-                <Stack key={result.id} spacing={0.8}>
+                <Stack key={result.id} spacing={0.65}>
                   <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', gap: 1 }}>
                     <Stack>
                       <Typography variant="subtitle2">{result.title}</Typography>
@@ -65,7 +65,7 @@ export function OptimizerScreen() {
                     </Stack>
                     <Typography variant="subtitle2">{formatEuro(result.totalCost)}</Typography>
                   </Stack>
-                  <LinearProgress variant="determinate" value={coverage * 100} sx={{ height: 6, borderRadius: 999, bgcolor: 'rgba(255,255,255,0.06)' }} />
+                  <LinearProgress variant="determinate" value={coverage * 100} sx={{ height: 5, borderRadius: 999, bgcolor: 'rgba(255,255,255,0.06)' }} />
                 </Stack>
               )
             })}
@@ -73,8 +73,8 @@ export function OptimizerScreen() {
         </Stack>
       </SmartCard>
       <SmartCard>
-        <Stack spacing={2} sx={{ p: 2 }}>
-          <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
+        <Stack spacing={1.6} sx={{ p: 1.75 }}>
+          <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center' }}>
             <AnalyticsRoundedIcon sx={{ color: 'primary.main' }} />
             <Stack sx={{ flex: 1 }}>
               <Typography variant="subtitle1">Einkaufsliste analysiert</Typography>
@@ -83,9 +83,9 @@ export function OptimizerScreen() {
               </Typography>
             </Stack>
           </Stack>
-          <Stack divider={<Divider flexItem />} spacing={1.5}>
+          <Stack divider={<Divider flexItem />} spacing={1.25}>
             {[singleStore, absoluteCheapest, practical].map((result) => (
-              <Stack key={result.id} spacing={1.25}>
+              <Stack key={result.id} spacing={1.1}>
                 <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', gap: 1 }}>
                   <Box>
                     <Typography variant="subtitle2">{result.title}</Typography>
@@ -94,7 +94,7 @@ export function OptimizerScreen() {
                   <Typography variant="subtitle1">{formatEuro(result.totalCost)}</Typography>
                 </Stack>
                 {result.assignments.map((assignment) => (
-                  <Stack key={`${result.id}-${assignment.itemId}`} direction="row" spacing={1.25} sx={{ alignItems: 'center' }}>
+                  <Stack key={`${result.id}-${assignment.itemId}`} direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                     <BrandLogo label={assignment.storeLogo} color={assignment.storeColor} />
                     <Stack sx={{ flex: 1, minWidth: 0 }}>
                       <Typography variant="body2">{assignment.itemLabel} → {assignment.storeName}</Typography>
