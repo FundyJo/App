@@ -1,14 +1,18 @@
 import NavigationRoundedIcon from '@mui/icons-material/NavigationRounded'
 import { Box, Button, Stack, Typography } from '@mui/material'
+import { Link as RouterLink, useLocation } from 'react-router'
 import { BrandLogo } from '../../components/BrandLogo.tsx'
 import { ScreenHeader } from '../../components/ScreenHeader.tsx'
 import { SmartCard } from '../../components/SmartCard.tsx'
 import { nearbyStores } from '../../services/mockData.ts'
 
 export function StoresScreen() {
+  const location = useLocation()
+  const isMap = location.pathname === '/map'
+
   return (
     <Stack spacing={2.5}>
-      <ScreenHeader title="Kartenansicht" back />
+      <ScreenHeader title={isMap ? 'Kartenansicht' : 'Märkte'} back />
       <SmartCard elevated sx={{ borderRadius: 6 }}>
         <Box sx={{ position: 'relative', height: 300, bgcolor: '#0F1416', overflow: 'hidden' }}>
           <Box sx={{ position: 'absolute', inset: 0, opacity: 0.65, backgroundImage: 'linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)', backgroundSize: '48px 48px' }} />
@@ -44,7 +48,7 @@ export function StoresScreen() {
           </SmartCard>
         ))}
       </Stack>
-      <Button variant="contained" startIcon={<NavigationRoundedIcon />}>
+      <Button component={RouterLink} to="/map" variant="contained" startIcon={<NavigationRoundedIcon />}>
         Route starten
       </Button>
     </Stack>

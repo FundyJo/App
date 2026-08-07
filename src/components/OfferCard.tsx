@@ -1,5 +1,5 @@
 import { Box, CardContent, Stack, Typography } from '@mui/material'
-import { Link as RouterLink } from 'react-router-dom'
+import { Link as RouterLink } from 'react-router'
 import type { Offer } from '../types/models.ts'
 import { formatEuro } from '../utils/currency.ts'
 import { BrandLogo } from './BrandLogo.tsx'
@@ -14,7 +14,7 @@ interface OfferCardProps {
 
 export function OfferCard({ offer, compact = false }: OfferCardProps) {
   return (
-    <Box component={RouterLink} to="/price-comparison" sx={{ display: 'block' }}>
+    <Box component={RouterLink} to={`/compare/${offer.id}`} sx={{ display: 'block' }}>
       <SmartCard interactive elevated sx={{ minHeight: compact ? 192 : 216 }}>
         <CardContent sx={{ p: compact ? 1.5 : 2, '&:last-child': { pb: compact ? 1.5 : 2 } }}>
         <Stack spacing={1.25} sx={{ height: '100%' }}>

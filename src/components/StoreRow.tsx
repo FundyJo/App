@@ -1,5 +1,6 @@
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded'
 import { Box, Stack, Typography } from '@mui/material'
+import { Link as RouterLink } from 'react-router'
 import type { StorePrice } from '../types/models.ts'
 import { formatEuro } from '../utils/currency.ts'
 import { BrandLogo } from './BrandLogo.tsx'
@@ -11,6 +12,8 @@ interface StoreRowProps {
 export function StoreRow({ store }: StoreRowProps) {
   return (
     <Box
+      component={RouterLink}
+      to={`/offers/${store.id}`}
       sx={{
         minHeight: 68,
         display: 'flex',

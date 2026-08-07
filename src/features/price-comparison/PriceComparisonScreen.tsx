@@ -1,22 +1,35 @@
 import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded'
-import { Box, IconButton, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material'
+import BarChartRoundedIcon from '@mui/icons-material/BarChartRounded'
+import { Alert, Box, Button, IconButton, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material'
+import { Link as RouterLink, useParams } from 'react-router'
+import { LoadingSkeleton } from '../../components/LoadingSkeleton.tsx'
 import { ProductImage } from '../../components/ProductImage.tsx'
 import { ScreenHeader } from '../../components/ScreenHeader.tsx'
 import { SmartCard } from '../../components/SmartCard.tsx'
 import { StoreRow } from '../../components/StoreRow.tsx'
-import { priceComparisonStores } from '../../services/mockData.ts'
+import { useOfferDetails } from '../../hooks/useFeaturedOffers.ts'
+import { leafletOffers, priceComparisonStores } from '../../services/mockData.ts'
 
 export function PriceComparisonScreen() {
+  const { id = 'offer-apples' } = useParams()
+  const { data: offer, isLoading, isError, refetch } = useOfferDetails(id)
+  const product = offer ?? leafletOffers.find((item) => item.id === id) ?? leafletOffers[0]
+  const name = product.productName
+  const image = product.productImage
+  const quantity = product.unit
+
   return (
     <Stack spacing={2.5}>
       <ScreenHeader title="Preisvergleich" back />
+      {isError ? <Alert severity="error" action={<Button onClick={() => void refetch()}>Erneut versuchen</Button>}>Preisvergleich konnte nicht geladen werden.</Alert> : null}
+      {isLoading ? <LoadingSkeleton /> : null}
       <SmartCard elevated>
         <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', p: 2 }}>
-          <ProductImage image="🍎" size={70} />
+          <ProductImage image={image} size={70} />
           <Stack sx={{ flex: 1 }}>
-            <Typography variant="h5">Äpfel Elstar</Typography>
+            <Typography variant="h5">{name}</Typography>
             <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              1 kg
+              {quantity}
             </Typography>
           </Stack>
           <IconButton aria-label="Favorit markieren">
@@ -33,6 +46,9 @@ export function PriceComparisonScreen() {
           <StoreRow key={store.id} store={store} />
         ))}
       </Box>
+      <Button component={RouterLink} to={`/history/${id}`} variant="outlined" startIcon={<BarChartRoundedIcon />}>
+        Preisverlauf ansehen
+      </Button>
     </Stack>
   )
 }

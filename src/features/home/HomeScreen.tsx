@@ -1,6 +1,6 @@
 import NotificationsNoneRoundedIcon from '@mui/icons-material/NotificationsNoneRounded'
-import { Box, Button, IconButton, Stack, Typography } from '@mui/material'
-import { Link as RouterLink } from 'react-router-dom'
+import { Alert, Box, Button, IconButton, Stack, Typography } from '@mui/material'
+import { Link as RouterLink } from 'react-router'
 import { CategoryGrid } from '../../components/CategoryGrid.tsx'
 import { LoadingSkeleton } from '../../components/LoadingSkeleton.tsx'
 import { OfferCard } from '../../components/OfferCard.tsx'
@@ -11,7 +11,7 @@ import { useFeaturedOffers } from '../../hooks/useFeaturedOffers.ts'
 import { categories, shoppingTips } from '../../services/mockData.ts'
 
 export function HomeScreen() {
-  const { data: offers = [], isLoading } = useFeaturedOffers()
+  const { data: offers = [], isLoading, isError, refetch } = useFeaturedOffers()
 
   return (
     <Stack spacing={3}>
@@ -28,13 +28,14 @@ export function HomeScreen() {
             Was möchtest du heute finden?
           </Typography>
         </Stack>
-        <SearchBar />
+        <SearchBar to="/search" />
       </Stack>
 
       <CategoryGrid categories={categories} />
 
       <Stack spacing={1.5}>
         <SectionHeader title="Top Angebote in deiner Nähe" actionLabel="Alle anzeigen" actionPath="/offers" />
+        {isError ? <Alert severity="error" action={<Button onClick={() => void refetch()}>Erneut versuchen</Button>}>Angebote konnten nicht geladen werden.</Alert> : null}
         {isLoading ? (
           <LoadingSkeleton />
         ) : (

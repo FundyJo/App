@@ -6,13 +6,14 @@ import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined'
 import NotificationsNoneRoundedIcon from '@mui/icons-material/NotificationsNoneRounded'
 import SettingsRoundedIcon from '@mui/icons-material/SettingsRounded'
 import { Avatar, Divider, Stack, Typography } from '@mui/material'
+import { Link as RouterLink } from 'react-router'
 import { ScreenHeader } from '../../components/ScreenHeader.tsx'
 import { SmartCard } from '../../components/SmartCard.tsx'
 
 const rows = [
-  { label: 'Einstellungen', icon: SettingsRoundedIcon },
-  { label: 'Meine Favoriten', icon: FavoriteBorderRoundedIcon },
-  { label: 'Käufe & Verlauf', icon: HistoryRoundedIcon },
+  { label: 'Einstellungen', icon: SettingsRoundedIcon, path: '/settings' },
+  { label: 'Meine Favoriten', icon: FavoriteBorderRoundedIcon, path: '/favorites' },
+  { label: 'Käufe & Verlauf', icon: HistoryRoundedIcon, path: '/history/offer-butter' },
   { label: 'Benachrichtigungen', icon: NotificationsNoneRoundedIcon },
   { label: 'Hilfe & Support', icon: HelpOutlineRoundedIcon },
   { label: 'Über SmartShop', icon: InfoOutlinedIcon },
@@ -35,15 +36,19 @@ export function ProfileScreen() {
       </SmartCard>
       <SmartCard>
         <Stack divider={<Divider flexItem />} sx={{ px: 1.5 }}>
-          {rows.map((row) => (
-            <Stack key={row.label} direction="row" spacing={1.5} sx={{ minHeight: 58, alignItems: 'center' }}>
+          {rows.map((row) => {
+            const linkProps = row.path ? { component: RouterLink, to: row.path } : {}
+
+            return (
+            <Stack key={row.label} direction="row" spacing={1.5} sx={{ minHeight: 58, alignItems: 'center' }} {...linkProps}>
               <row.icon sx={{ color: 'primary.main' }} />
               <Typography variant="subtitle2" sx={{ flex: 1 }}>
                 {row.label}
               </Typography>
               <ChevronRightRoundedIcon sx={{ color: 'text.secondary' }} />
             </Stack>
-          ))}
+            )
+          })}
         </Stack>
       </SmartCard>
     </Stack>

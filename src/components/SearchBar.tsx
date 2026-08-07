@@ -1,16 +1,20 @@
 import MicRoundedIcon from '@mui/icons-material/MicRounded'
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded'
 import { Box, IconButton, InputBase } from '@mui/material'
+import { Link as RouterLink } from 'react-router'
 
 interface SearchBarProps {
   value?: string
   placeholder?: string
   showMic?: boolean
+  to?: string
 }
 
-export function SearchBar({ value, placeholder = 'Produkt suchen…', showMic = true }: SearchBarProps) {
+export function SearchBar({ value, placeholder = 'Produkt suchen…', showMic = true, to }: SearchBarProps) {
   return (
     <Box
+      component={to ? RouterLink : 'div'}
+      to={to}
       sx={{
         minHeight: 56,
         display: 'flex',
@@ -22,6 +26,7 @@ export function SearchBar({ value, placeholder = 'Produkt suchen…', showMic = 
         border: '1px solid rgba(255,255,255,0.08)',
         boxShadow: '0 12px 28px rgba(0,0,0,0.18)',
         transition: 'border-color 180ms ease, background-color 180ms ease',
+        cursor: to ? 'pointer' : 'default',
         '&:focus-within': {
           borderColor: 'rgba(116,184,62,0.48)',
           bgcolor: '#20272A',
@@ -34,7 +39,7 @@ export function SearchBar({ value, placeholder = 'Produkt suchen…', showMic = 
         placeholder={placeholder}
         readOnly
         fullWidth
-        sx={{ color: 'text.primary', '& input': { py: 1.25, cursor: 'default' } }}
+        sx={{ color: 'text.primary', '& input': { py: 1.25, cursor: to ? 'pointer' : 'default' } }}
       />
       {showMic ? (
         <IconButton aria-label="Sprachsuche" size="small" sx={{ color: 'primary.main' }}>

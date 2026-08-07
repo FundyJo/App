@@ -4,12 +4,12 @@ import PersonRoundedIcon from '@mui/icons-material/PersonRounded'
 import PlaylistAddCheckRoundedIcon from '@mui/icons-material/PlaylistAddCheckRounded'
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded'
 import { Box, BottomNavigation as MuiBottomNavigation, BottomNavigationAction, Paper } from '@mui/material'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router'
 import { isNavigationPath } from '../app/routes.tsx'
 
 const bottomItems = [
   { label: 'Start', path: '/', icon: HomeRoundedIcon },
-  { label: 'Listen', path: '/shopping-lists', icon: PlaylistAddCheckRoundedIcon },
+  { label: 'Listen', path: '/lists', icon: PlaylistAddCheckRoundedIcon },
   { label: 'Suche', path: '/search', icon: SearchRoundedIcon },
   { label: 'Angebote', path: '/offers', icon: LocalOfferRoundedIcon },
   { label: 'Profil', path: '/profile', icon: PersonRoundedIcon },
@@ -17,7 +17,11 @@ const bottomItems = [
 
 function getActivePath(pathname: string) {
   const activeItem = bottomItems.find((item) => item.path !== '/' && pathname.startsWith(item.path))
-  return activeItem?.path ?? '/'
+  if (activeItem) {
+    return activeItem.path
+  }
+
+  return pathname === '/' ? '/' : false
 }
 
 export function AppBottomNavigation() {
