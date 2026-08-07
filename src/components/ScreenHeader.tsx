@@ -1,7 +1,7 @@
 import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded'
 import NotificationsNoneRoundedIcon from '@mui/icons-material/NotificationsNoneRounded'
 import { IconButton, Stack, Typography } from '@mui/material'
-import { useNavigate } from 'react-router-dom'
+import { useAppBackNavigation } from '../hooks/useAppBackNavigation.ts'
 
 interface ScreenHeaderProps {
   title: string
@@ -11,12 +11,12 @@ interface ScreenHeaderProps {
 }
 
 export function ScreenHeader({ title, subtitle, back = false, notification = false }: ScreenHeaderProps) {
-  const navigate = useNavigate()
+  const goBack = useAppBackNavigation()
 
   return (
     <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', minHeight: 52 }}>
       {back ? (
-        <IconButton aria-label="Zurück" onClick={() => navigate(-1)}>
+        <IconButton aria-label="Zurück" onClick={goBack}>
           <ArrowBackRoundedIcon />
         </IconButton>
       ) : null}

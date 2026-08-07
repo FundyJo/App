@@ -1,5 +1,6 @@
-import { Alert, Button, Card, CardContent, Stack, Typography } from '@mui/material'
+import { Alert, Button, Card, CardContent, Stack } from '@mui/material'
 import { Link as RouterLink } from 'react-router-dom'
+import { ScreenHeader } from './ScreenHeader.tsx'
 
 interface PlaceholderScreenProps {
   title: string
@@ -8,9 +9,7 @@ interface PlaceholderScreenProps {
 export function PlaceholderScreen({ title }: PlaceholderScreenProps) {
   return (
     <Stack spacing={2}>
-      <Typography variant="h4" sx={{ fontWeight: 800 }}>
-        {title}
-      </Typography>
+      <ScreenHeader title={title} back />
       <Card>
         <CardContent>
           <Stack spacing={2}>

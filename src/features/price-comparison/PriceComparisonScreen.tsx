@@ -1,22 +1,32 @@
 import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded'
-import { Box, IconButton, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material'
+import BarChartRoundedIcon from '@mui/icons-material/BarChartRounded'
+import { Box, Button, IconButton, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material'
+import { Link as RouterLink, useParams } from 'react-router-dom'
 import { ProductImage } from '../../components/ProductImage.tsx'
 import { ScreenHeader } from '../../components/ScreenHeader.tsx'
 import { SmartCard } from '../../components/SmartCard.tsx'
 import { StoreRow } from '../../components/StoreRow.tsx'
-import { priceComparisonStores } from '../../services/mockData.ts'
+import { leafletOffers, priceComparisonStores, productResults } from '../../services/mockData.ts'
 
 export function PriceComparisonScreen() {
+  const { id = 'offer-apples' } = useParams()
+  const offer = leafletOffers.find((item) => item.id === id)
+  const result = productResults.find((item) => item.id === id)
+  const product = offer ?? result ?? leafletOffers[0]
+  const name = product.productName
+  const image = 'productImage' in product ? product.productImage : product.image
+  const quantity = 'unit' in product ? product.unit : product.quantityLabel
+
   return (
     <Stack spacing={2.5}>
       <ScreenHeader title="Preisvergleich" back />
       <SmartCard elevated>
         <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', p: 2 }}>
-          <ProductImage image="🍎" size={70} />
+          <ProductImage image={image} size={70} />
           <Stack sx={{ flex: 1 }}>
-            <Typography variant="h5">Äpfel Elstar</Typography>
+            <Typography variant="h5">{name}</Typography>
             <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              1 kg
+              {quantity}
             </Typography>
           </Stack>
           <IconButton aria-label="Favorit markieren">
@@ -33,6 +43,9 @@ export function PriceComparisonScreen() {
           <StoreRow key={store.id} store={store} />
         ))}
       </Box>
+      <Button component={RouterLink} to={`/history/${id}`} variant="outlined" startIcon={<BarChartRoundedIcon />}>
+        Preisverlauf ansehen
+      </Button>
     </Stack>
   )
 }

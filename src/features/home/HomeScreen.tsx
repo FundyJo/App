@@ -28,7 +28,7 @@ export function HomeScreen() {
             Was möchtest du heute finden?
           </Typography>
         </Stack>
-        <SearchBar />
+        <SearchBar to="/search" />
       </Stack>
 
       <CategoryGrid categories={categories} />

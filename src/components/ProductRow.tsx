@@ -1,4 +1,5 @@
 import { Box, Stack, Typography } from '@mui/material'
+import { Link as RouterLink } from 'react-router-dom'
 import type { Offer, ProductSearchResult } from '../types/models.ts'
 import { formatEuro } from '../utils/currency.ts'
 import { BrandLogo } from './BrandLogo.tsx'
@@ -23,7 +24,7 @@ export function ProductRow({ product }: ProductRowProps) {
   const discount = offer ? product.discountPercent : undefined
 
   return (
-    <Box sx={{ minHeight: 76, display: 'flex', alignItems: 'center', gap: 1.5, py: 1.25 }}>
+    <Box component={RouterLink} to={`/product/${product.id}`} sx={{ minHeight: 76, display: 'flex', alignItems: 'center', gap: 1.5, py: 1.25 }}>
       <ProductImage image={image} size={58} muted />
       <Stack sx={{ flex: 1, minWidth: 0 }}>
         <Typography variant="subtitle2" sx={{ color: 'text.primary' }}>

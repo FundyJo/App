@@ -14,7 +14,7 @@ interface OfferCardProps {
 
 export function OfferCard({ offer, compact = false }: OfferCardProps) {
   return (
-    <Box component={RouterLink} to="/price-comparison" sx={{ display: 'block' }}>
+    <Box component={RouterLink} to={`/compare/${offer.id}`} sx={{ display: 'block' }}>
       <SmartCard interactive elevated sx={{ minHeight: compact ? 192 : 216 }}>
         <CardContent sx={{ p: compact ? 1.5 : 2, '&:last-child': { pb: compact ? 1.5 : 2 } }}>
         <Stack spacing={1.25} sx={{ height: '100%' }}>
