@@ -15,9 +15,9 @@ interface OfferCardProps {
 export function OfferCard({ offer, compact = false }: OfferCardProps) {
   return (
     <Box component={RouterLink} to={`/compare/${offer.id}`} sx={{ display: 'block' }}>
-      <SmartCard interactive elevated sx={{ minHeight: compact ? 192 : 216 }}>
-        <CardContent sx={{ p: compact ? 1.5 : 2, '&:last-child': { pb: compact ? 1.5 : 2 } }}>
-        <Stack spacing={1.25} sx={{ height: '100%' }}>
+      <SmartCard interactive elevated sx={{ minHeight: compact ? 178 : 208 }}>
+        <CardContent sx={{ p: compact ? 1.25 : 1.75, '&:last-child': { pb: compact ? 1.25 : 1.75 } }}>
+        <Stack spacing={1} sx={{ height: '100%' }}>
           <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
             <BrandLogo label={offer.storeLogo} color={offer.storeColor} size={30} />
             <Typography variant="caption" sx={{ color: 'text.secondary' }}>
@@ -25,9 +25,9 @@ export function OfferCard({ offer, compact = false }: OfferCardProps) {
             </Typography>
           </Stack>
           <Box sx={{ alignSelf: 'center' }}>
-            <ProductImage image={offer.productImage} size={compact ? 66 : 76} />
+            <ProductImage image={offer.productImage} size={compact ? 60 : 72} />
           </Box>
-          <Stack spacing={0.5} sx={{ mt: 'auto' }}>
+          <Stack spacing={0.4} sx={{ mt: 'auto' }}>
             <Typography variant="subtitle2" sx={{ color: 'text.secondary' }}>
               {offer.storeName}
             </Typography>

@@ -16,20 +16,20 @@ export function SearchBar({ value, placeholder = 'Produkt suchen…', showMic = 
       component={to ? RouterLink : 'div'}
       to={to}
       sx={{
-        minHeight: 56,
+        minHeight: 54,
         display: 'flex',
         alignItems: 'center',
         gap: 1,
-        px: 1.5,
-        borderRadius: 6,
-        bgcolor: '#1D2225',
+        px: 1.25,
+        borderRadius: '22px',
+        bgcolor: '#1C2226',
         border: '1px solid rgba(255,255,255,0.08)',
-        boxShadow: '0 12px 28px rgba(0,0,0,0.18)',
+        boxShadow: '0 12px 28px rgba(0,0,0,0.2)',
         transition: 'border-color 180ms ease, background-color 180ms ease',
         cursor: to ? 'pointer' : 'default',
         '&:focus-within': {
           borderColor: 'rgba(116,184,62,0.48)',
-          bgcolor: '#20272A',
+          bgcolor: '#20272B',
         },
       }}
     >

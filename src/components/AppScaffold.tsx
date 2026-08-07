@@ -25,11 +25,11 @@ export function AppScaffold() {
         component="main"
         sx={{
           width: '100%',
-          maxWidth: 430,
+          maxWidth: 392,
           mx: 'auto',
-          px: 2,
-          pt: 'calc(16px + env(safe-area-inset-top))',
-          pb: 'calc(96px + env(safe-area-inset-bottom))',
+          px: 1.5,
+          pt: 'calc(14px + env(safe-area-inset-top))',
+          pb: 'calc(92px + env(safe-area-inset-bottom))',
           animation: 'smartshop-page-in 160ms ease-out',
         }}
       >

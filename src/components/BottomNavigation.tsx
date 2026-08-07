@@ -34,16 +34,20 @@ export function AppBottomNavigation() {
       elevation={0}
       sx={{
         position: 'fixed',
-        right: 0,
-        bottom: 0,
-        left: 0,
+        right: 12,
+        bottom: 10,
+        left: 12,
         zIndex: 20,
-        px: 1.5,
-        pt: 1,
-        pb: 'calc(8px + env(safe-area-inset-bottom))',
-        bgcolor: 'rgba(23,27,30,0.92)',
-        borderTop: '1px solid rgba(255,255,255,0.07)',
-        backdropFilter: 'blur(14px)',
+        maxWidth: 368,
+        mx: 'auto',
+        px: 1,
+        pt: 0.75,
+        pb: 'calc(6px + env(safe-area-inset-bottom))',
+        borderRadius: '28px',
+        bgcolor: 'rgba(24,28,32,0.94)',
+        border: '1px solid rgba(255,255,255,0.08)',
+        boxShadow: '0 18px 42px rgba(0,0,0,0.36)',
+        backdropFilter: 'blur(18px)',
       }}
     >
       <MuiBottomNavigation
@@ -54,7 +58,7 @@ export function AppBottomNavigation() {
           }
         }}
         showLabels
-        sx={{ height: 64, bgcolor: 'transparent' }}
+        sx={{ height: 58, bgcolor: 'transparent' }}
       >
         {bottomItems.map((item) => (
           <BottomNavigationAction
@@ -64,12 +68,12 @@ export function AppBottomNavigation() {
             icon={
               <Box
                 sx={{
-                  width: 44,
+                  width: 42,
                   height: 28,
                   display: 'grid',
                   placeItems: 'center',
                   borderRadius: 999,
-                  bgcolor: activePath === item.path ? 'rgba(116,184,62,0.16)' : 'transparent',
+                  bgcolor: activePath === item.path ? 'rgba(116,184,62,0.2)' : 'transparent',
                   transition: 'background-color 180ms ease',
                 }}
               >

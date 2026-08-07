@@ -14,7 +14,7 @@ export function ScreenHeader({ title, subtitle, back = false, notification = fal
   const goBack = useAppBackNavigation()
 
   return (
-    <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', minHeight: 52 }}>
+    <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center', minHeight: 48 }}>
       {back ? (
         <IconButton aria-label="Zurück" onClick={goBack}>
           <ArrowBackRoundedIcon />

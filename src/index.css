@@ -1,6 +1,6 @@
 :root {
   color: #f5f7f7;
-  background: #0e1113;
+  background: #12161a;
   font-family: Inter, Roboto, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -15,7 +15,7 @@
 html {
   min-width: 320px;
   min-height: 100%;
-  background: #0e1113;
+  background: #12161a;
 }
 
 body {
@@ -24,7 +24,7 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   overflow-x: hidden;
-  background: #0e1113;
+  background: #12161a;
 }
 
 #root {
