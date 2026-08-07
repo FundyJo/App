@@ -52,3 +52,7 @@ npm run android:build
 ```
 
 Der aktuelle Stand implementiert bewusst nur das Grundgerüst und den Home-Screen. Die übrigen Features sind als Routen und Platzhalter vorbereitet.
+
+## UI-Stand
+
+Das Frontend nutzt ein dunkles, mobile-first Material-3-artiges Design mit Premium-Android-Anmutung. Wiederverwendbare UI-Bausteine wie `AppScaffold`, `SmartCard`, `OfferCard`, `SearchBar`, `CategoryGrid`, `StoreRow`, `ProductRow`, `PriceChartCard` und `ShoppingListItem` liegen unter `src/components/`.

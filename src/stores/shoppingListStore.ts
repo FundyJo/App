@@ -1,9 +1,9 @@
 import { create } from 'zustand'
 import { starterShoppingList } from '../services/mockData.ts'
-import type { ShoppingListItem } from '../types/models.ts'
+import type { ShoppingListItemModel } from '../types/models.ts'
 
 interface ShoppingListState {
-  items: ShoppingListItem[]
+  items: ShoppingListItemModel[]
   toggleItem: (itemId: string) => void
 }
 
